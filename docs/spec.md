@@ -40,12 +40,15 @@ duration = arrival date at end city - departure date at start city
 - only the cheapest trip for a group of cities is shown
 - prices are integers as cents (converted from local currency to EUR)
 - starting and ending cities arent counted as stops and cant be visited during the trip
+- every flight must depart or arrive in the selected time period, inclusive
 - order of same ranked trips is decided by:
 	1) earlier departure
 	2) longer trip duration
 	3) alphabetical order of airport codes
+	4) earlier date, flight by flight (used in choosing which city set should be shown)
 - the solver uses the cheapest flight of the day
 
 ## decisions:
 - duration is counted in nights, not in days: easier, unambiguous.
 - number of nights per city is minimum 1: no layovers, every stop is a city you spend some time in
+- each flight departs and arrives on the same day, no overnight flights
