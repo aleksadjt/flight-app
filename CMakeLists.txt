@@ -13,4 +13,7 @@ else()
 	target_compile_options(flight_warnings INTERFACE -Wall -Wextra -Wpedantic)
 endif()
 
+enable_testing()
+
 add_subdirectory(src)
+add_subdirectory(tests)
