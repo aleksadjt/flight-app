@@ -1,5 +1,6 @@
 #include <iostream>
+#include "version.hpp"
 
 int main() {
-	std::cout << "app";
+	std::cout << "Version: " << flight::version();
 }
