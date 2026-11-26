@@ -8,7 +8,7 @@ FetchContent_MakeAvailable(doctest)
 
 add_executable(flight_tests
 	test_version.cpp
-	test_dates.cpp "test_airports.cpp" )
+	"test_dates.cpp" "test_airports.cpp"  "test_prices.cpp")
 target_link_libraries(flight_tests PRIVATE
 	flight_core
 	flight_warnings
