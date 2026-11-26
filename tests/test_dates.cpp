@@ -8,7 +8,7 @@ const flight::Date start_date = flight::Date(2026y, October, 19d);
 TEST_CASE("Conversion day to date to day for 0-89 days") {
 	for (int i = 0; i <= 89; i++) {
 		CAPTURE(i);
-		CHECK(flight::date_to_day(flight::day_to_date(i, start_date), start_date) == 0);
+		CHECK(flight::date_to_day(flight::day_to_date(i, start_date), start_date) == i);
 	}
 }
 TEST_CASE("Day-index to date conversion") {
