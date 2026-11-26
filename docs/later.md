@@ -1,5 +1,7 @@
 # ideas for later
 
+Merge BSL and MLH codes (same airport) on input.
+
 add for input:
 minimum number of days per stay
 maximum number of days per stay

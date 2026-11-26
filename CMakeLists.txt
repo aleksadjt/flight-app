@@ -15,5 +15,11 @@ endif()
 
 enable_testing()
 
+include(FetchContent)
+FETCHCONTENT_DECLARE(json
+	URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+FETCHCONTENT_MAKEAVAILABLE(json)
+
 add_subdirectory(src)
 add_subdirectory(tests)
