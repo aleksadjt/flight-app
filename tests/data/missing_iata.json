@@ -1,0 +1,27 @@
+{
+    "cities": [
+        {
+            "isFakeStation": false
+        },
+        {
+            "iata": "MAD",
+            "isFakeStation": false
+        },
+        {
+            "iata": "BEG",
+            "isFakeStation": false
+        },
+        {
+            "iata": "BGY",
+            "isFakeStation": false
+        },
+        {
+            "iata": "FAK",
+            "isFakeStation": true
+        },
+        {
+            "iata": "BSL",
+            "isFakeStation": false
+        }
+    ]
+}
