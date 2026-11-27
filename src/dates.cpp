@@ -9,4 +9,3 @@ namespace flight {
 		return Date(std::chrono::sys_days(start_date) + std::chrono::days(number_of_days_from_start));
 	}
 }
-// TESTOVI SLEDECI
