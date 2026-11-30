@@ -53,5 +53,5 @@ T = ending - beginning + 1
 
 ## decisions:
 - duration is counted in nights, not in days: easier, unambiguous.
+- arrival is instant. departure and arrival times are the same.
 - number of nights per city is minimum 1: no layovers, every stop is a city you spend some time in
-- each flight departs and arrives on the same day, no overnight flights

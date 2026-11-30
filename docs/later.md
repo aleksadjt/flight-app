@@ -18,4 +18,8 @@ New way of counting days:
 2) a day with an outbound flight departing before 14h is counted as 0 days, if the outbound flight departs before 18h it is counted as 0.5 days, and if it departs later, its counted as 1 day
 3) a day with an inbound flight arriving before 14h counts as 1 day, arriving before 20h counts as 0.5 days, otherwise 0 days.
 
+add the estimated arrival time. calculated as: departure time + UTC offset + duration.
+UTC offset is taken from the generated table of time zones.
+duration is calculated using the haversine formula and the geolocation of airports from wizz_routes.json.
+
 landing and leaving on the same day is possible only if the stay is counted as 1 day.
