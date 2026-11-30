@@ -27,8 +27,9 @@ TEST_CASE("Date to day-index conversion") {
 	CHECK(498 == flight::date_to_day(2028y / February / 29d, start_date));
 	CHECK(510 == flight::date_to_day(2028y / March / 12d, start_date));
 }
+
 namespace{
-	local_time<minutes> at(flight::Date ymd, hours h, minutes m) { return local_days{ ymd } + h + m; }
+	flight::DateTime at(flight::Date ymd, hours h, minutes m) { return local_days{ ymd } + h + m; }
 }
 TEST_CASE("Counting days between two dates") {
 	CHECK(flight::days_between(at(2026y / October / 19d, 12h, 30min), at(2026y / October / 19d, 20h, 45min)) == 0);
@@ -43,4 +44,26 @@ TEST_CASE("Counting days between two dates") {
 
 	CHECK_THROWS_AS(flight::days_between(at(2026y / October / 19d, 12h, 30min), at(2026y / April / 10d, 20h, 45min)), std::invalid_argument);
 	CHECK_THROWS_AS(flight::days_between(at(2026y / October / 19d, 12h, 0min), at(2026y / October / 19d, 11h, 59min)), std::invalid_argument);
+}
+
+TEST_CASE("Parsing local time") {
+	CHECK(flight::parse_local_time("2026-11-30T12:59", "%Y-%m-%dT%H:%M") == at(2026y / November / 30d, 12h, 59min));
+	CHECK(flight::parse_local_time("2026-11-30T12:59", "%FT%R") == at(2026y / November / 30d, 12h, 59min));
+	CHECK(flight::parse_local_time("2026-11-30T23:59", "%Y-%m-%dT%H:%M") == at(2026y / November / 30d, 23h, 59min));
+	CHECK(flight::parse_local_time("2026-11-30T00:00", "%Y-%m-%dT%H:%M") == at(2026y / November / 30d, 0h, 0min));
+
+	CHECK_THROWS_AS(flight::parse_local_time("2026-11-30T12:99", "%Y-%m-%dT%H:%M"), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-11-31T12:00", "%Y-%m-%dT%H:%M"), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-18-25T12:00", "%Y-%m-%dT%H:%M"), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00xyz", "%Y-%m-%dT%H:%M"), std::runtime_error);
+
+	CHECK_THROWS_AS(flight::parse_local_time("2027-02-29T12:00", "%Y-%m-%dT%H:%M"), std::runtime_error);
+	CHECK(flight::parse_local_time("2028-02-29T12:00", "%Y-%m-%dT%H:%M") == at(2028y / February / 29d, 12h, 0min));
+
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00", ""), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00", "garbage"), std::runtime_error);
+
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00", "%Y-%m-%d %H:%M"), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00", "%Y-%m-%dT%H"), std::runtime_error);
+	CHECK_THROWS_AS(flight::parse_local_time("2026-10-25T12:00", "%Y:%m:%dT%H-%M"), std::runtime_error);
 }

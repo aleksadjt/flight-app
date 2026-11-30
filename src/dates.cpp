@@ -13,4 +13,12 @@ namespace flight {
 		if(start > end) throw std::invalid_argument("Start date must be before end date.");
 		return (std::chrono::floor<std::chrono::days>(end) - std::chrono::floor<std::chrono::days>(start)).count();
 	}
+	DateTime parse_local_time(const std::string& time, const std::string& format) {
+		std::istringstream in{ time };
+		DateTime dt;
+		in >> std::chrono::parse(format, dt);
+		if (in.fail() || in.peek() != std::char_traits<char>::eof()) throw std::runtime_error("Invalid text or format.");
+		if (std::vformat("{:" + format + "}", std::make_format_args(dt)) != time) throw std::runtime_error("Impossible date.");
+		return dt;
+	}
 }
