@@ -1,3 +1,4 @@
+#include "loaders.hpp"
 #include "airports.hpp"
 #include <stdexcept>
 #include <nlohmann/json.hpp>
@@ -10,7 +11,7 @@ TEST_CASE("Invalid file syntax"){
 	CHECK_THROWS_AS(flight::load_airports(TEST_DATA_DIR "/invalid_syntax.json"), nlohmann::json::parse_error);
 }
 TEST_CASE("File without \"iata\" key") {
-	CHECK_THROWS_AS(flight::load_airports(TEST_DATA_DIR "/missing_iata.json"), nlohmann::json::out_of_range);
+	CHECK_THROWS_AS(flight::parse_airports(nlohmann::json::parse(R"({"cities": [{ "isFakeStation": false }]})")), nlohmann::json::out_of_range);
 }
 TEST_CASE("Load JSON file") {
 	flight::Airports airports = flight::load_airports(TEST_DATA_DIR "/airports_valid.json");

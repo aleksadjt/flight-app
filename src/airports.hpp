@@ -14,5 +14,4 @@ namespace flight {
 		std::unordered_map<std::string, int> indexes;
 		std::vector<std::string> codes;
 	};
-	Airports load_airports(const std::string& path);
 }
