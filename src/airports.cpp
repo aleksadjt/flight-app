@@ -17,4 +17,7 @@ namespace flight {
 	int Airports::size() const{
 		return static_cast<int>(codes.size());
 	}
+	bool Airports::contains(const std::string& code) const{
+		return indexes.contains(code);
+	}
 }

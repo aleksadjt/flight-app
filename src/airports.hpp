@@ -10,6 +10,7 @@ namespace flight {
 		int index_of(const std::string& code) const;
 		const std::string& code_of(int index) const;
 		int size() const;
+		bool contains(const std::string& code) const;
 	private:
 		std::unordered_map<std::string, int> indexes;
 		std::vector<std::string> codes;
