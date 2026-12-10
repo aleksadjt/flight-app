@@ -1,4 +1,5 @@
 #include "dates.hpp"
+#include "types.hpp"
 #include <chrono>
 #include <stdexcept>
 #include <doctest/doctest.h>
