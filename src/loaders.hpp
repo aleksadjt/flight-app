@@ -1,3 +1,4 @@
+#pragma once
 #include "airports.hpp"
 #include "flight.hpp"
 #include <nlohmann/json.hpp>
